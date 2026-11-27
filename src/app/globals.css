@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+@utility container-full {
+  max-width: 100%;
+  width: 100%;
+}
+
+@utility custom-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility article-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility font-manrope {
+  font-family: var(--font-manrope-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility admin-font {
+  font-family: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility font-inter {
+  font-family: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.4s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+.about-how-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px !important;
+  background-color: #c7d2fe;
+  opacity: 1;
+  transition: background-color 0.3s ease;
+}
+
+.about-how-pagination .swiper-pagination-bullet-active {
+  background-color: #4f46e5;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  html:has(.admin-font) {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .admin-scroll {
+    scrollbar-color: #475569 transparent;
+  }
+
+  .admin-scroll::-webkit-scrollbar-thumb {
+    background-color: #475569;
+  }
+
+  .admin-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #64748b;
+  }
+
+  .sidebar-scroll {
+    scrollbar-color: #475569 transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: #475569;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #64748b;
+  }
+}
+
+/* :root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-inter: var(--font-inter-family);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter-family, "Inter", ui-sans-serif, system-ui, sans-serif);
+} */
+
+.content-editor[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* ── Chart animations ─────────────────────────────────────────────── */
+
+@keyframes chart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chart-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chart-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes chart-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes chart-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chart-donut-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stroke draw-in for SVG paths — requires pathLength="1" on the element. */
+.chart-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 140ms);
+}
+
+/* Area/gradient fill fade-in. */
+.chart-fade {
+  opacity: 0;
+  animation: chart-fade-in 1s ease forwards;
+  animation-delay: calc(var(--i, 0) * 140ms + 350ms);
+}
+
+/* Vertical bar growth from the baseline — set --i per bar. */
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: chart-grow 0.75s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Dot/marker pop-in — set --i per dot. */
+.chart-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-pop 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 750ms);
+}
+
+/* Card / summary entrance — set --i per card. Uses `backwards` fill so the
+   hover translate utilities on the same element are not overridden. */
+.chart-enter {
+  animation: chart-fade-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Donut / pie entrance. */
+.chart-sweep {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-donut-in 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Scroll-triggered line draw used by the Capabilities chart (adds .drawn). */
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.chart-line.drawn {
+  animation: chart-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+
+/* Scroll-triggered fade used by .reveal elements (adds .is-visible). */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+}
+
+/* Auth preview "Customer Sentiment Trend" bars (login & register screens). */
+.sentiment-bar {
+  transform-origin: bottom;
+  animation: chart-grow 0.75s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.sentiment-bar:nth-child(1) {
+  animation-delay: 150ms;
+}
+
+.sentiment-bar:nth-child(2) {
+  animation-delay: 260ms;
+}
+
+.sentiment-bar:nth-child(3) {
+  animation-delay: 370ms;
+}
+
+.sentiment-bar:nth-child(4) {
+  animation-delay: 480ms;
+}
+
+.sentiment-bar:nth-child(5) {
+  animation-delay: 590ms;
+}
+
+.sentiment-bar:nth-child(6) {
+  animation-delay: 700ms;
+}
+
+.sentiment-bar:nth-child(7) {
+  animation-delay: 810ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-draw,
+  .chart-fade,
+  .chart-bar,
+  .chart-pop,
+  .chart-enter,
+  .chart-sweep,
+  .chart-line,
+  .chart-line.drawn {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .sentiment-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ── Global UI & Motion Utilities ─────────────────────────────────── */
+
+@keyframes ui-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ui-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-page-enter {
+  animation: ui-page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-modal-backdrop {
+  animation: ui-modal-backdrop-in 0.2s ease-out both;
+}
+
+.ui-modal-panel {
+  animation: ui-modal-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-dropdown-enter {
+  transform-origin: top right;
+  animation: ui-dropdown-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--ui-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--ui-delay, 0ms);
+}
+
+.ui-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-page-enter,
+  .ui-modal-backdrop,
+  .ui-modal-panel,
+  .ui-dropdown-enter {
+    animation: none !important;
+  }
+
+  .ui-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── AOS (Animate On Scroll) & Global Button Hover Effects ────────── */
+
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-aos="fade-up"] {
+  transform: translate3d(0, 22px, 0);
+}
+
+[data-aos="fade-down"] {
+  transform: translate3d(0, -22px, 0);
+}
+
+[data-aos="fade-left"] {
+  transform: translate3d(22px, 0, 0);
+}
+
+[data-aos="fade-right"] {
+  transform: translate3d(-22px, 0, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.95);
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+
+/* Global button & CTA hover micro-interactions (sidebars excluded) */
+:where(main, header, section) button:not(:disabled),
+:where(main, header, section) a[class*="bg-"] {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    opacity 0.22s ease;
+}
+
+:where(main, header, section) button:not(:disabled):hover,
+:where(main, header, section) a[class*="bg-"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.22);
+}
+
+:where(main, header, section) button:not(:disabled):active,
+:where(main, header, section) a[class*="bg-"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+aside button:hover,
+aside button:active,
+aside a:hover,
+aside a:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  :where(main, header, section) button:not(:disabled):hover,
+  :where(main, header, section) a[class*="bg-"]:hover,
+  :where(main, header, section) button:not(:disabled):active,
+  :where(main, header, section) a[class*="bg-"]:active {
+    transform: none !important;
+  }
+}
