@@ -34,9 +34,9 @@ export default function FeedbackStatsCards() {
   const negative = analytics !== null ? sentimentCounts.negative : fallbackNegative;
   const analyzed = analytics?.total_analyzed ?? cachedSentiments.filter((a) => a.sentiment !== "Unknown").length;
   const pending =
-    analytics !== null
-      ? statusCounts.PENDING ?? 0
-      : feedbacks.filter((feedback) => feedback.status === "PENDING").length;
+    feedbacks.length > 0
+      ? feedbacks.filter((feedback) => feedback.status === "PENDING").length
+      : statusCounts.PENDING ?? 0;
 
   const statCards: FeedbackStat[] = [
     {

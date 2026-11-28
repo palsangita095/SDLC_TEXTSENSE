@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { NotificationPreferences } from "@/type/type/notification.type";
 
 interface NotificationSettingsModalProps {
@@ -100,9 +101,11 @@ export default function NotificationSettingsModal({
     };
   }, []);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-slate-900/60 px-3 py-6 sm:items-center sm:px-4 sm:py-10"
+      className="fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto bg-slate-900/60 p-3 sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -112,7 +115,7 @@ export default function NotificationSettingsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="notification-settings-title"
-        className="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl">
+        className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFEDFF] text-[#4338CA]">
@@ -199,6 +202,7 @@ export default function NotificationSettingsModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -42,8 +42,16 @@ const SetPasswordScreen = () => {
 
     // Also support new_password and reset_token as expected by API
     (payload as Record<string, unknown>).new_password = data.password;
+    let storedResetToken = "";
+    try {
+      storedResetToken = window.sessionStorage.getItem("resetToken")?.trim() ?? "";
+    } catch {
+      storedResetToken = "";
+    }
     if (params.get("reset_token")) {
       (payload as Record<string, unknown>).reset_token = params.get("reset_token");
+    } else if (storedResetToken) {
+      (payload as Record<string, unknown>).reset_token = storedResetToken;
     } else if (payload.token) {
       (payload as Record<string, unknown>).reset_token = payload.token;
     } else if (payload.otp) {
@@ -57,7 +65,13 @@ const SetPasswordScreen = () => {
 
       setFormMessage({ text: message, type: "success" });
       toast.success(message);
-      router.push("/admin/dashboard");
+      try {
+        window.sessionStorage.removeItem("resetToken");
+        window.sessionStorage.removeItem("resetEmail");
+      } catch {
+        // ignore storage errors
+      }
+      router.push("/login");
     } catch (error) {
       const message =
         typeof error === "string" && error.trim()

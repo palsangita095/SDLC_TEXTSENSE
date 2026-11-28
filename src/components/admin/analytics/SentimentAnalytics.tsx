@@ -811,10 +811,7 @@ export default function SentimentAnalytics() {
             trend={summary.totalTrend}
           />
 
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-            <TopKeywordsCard keywords={topKeywords} />
-            <EmergingTopicsCard userActivity={userActivity} />
-          </div>
+          <TopKeywordsCard keywords={topKeywords} />
 
           <InsightsThatMatter insights={liveInsights} />
 

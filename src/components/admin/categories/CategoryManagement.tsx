@@ -7,6 +7,7 @@ import {
   useState,
   type MouseEvent,
 } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import Pagination from "@/components/admin/Pagination";
 import {
@@ -101,12 +102,10 @@ export default function CategoryManagement() {
       if (event.key === "Escape") closeMenu();
     };
 
-    window.addEventListener("scroll", closeMenu, true);
     window.addEventListener("resize", closeMenu);
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.removeEventListener("scroll", closeMenu, true);
       window.removeEventListener("resize", closeMenu);
       document.removeEventListener("keydown", onKeyDown);
     };
@@ -360,74 +359,78 @@ export default function CategoryManagement() {
         )}
       </section>
 
-      {rowMenu && activeMenuCategory && (
-        <>
-          <div
-            className="fixed inset-0 z-[55]"
-            onClick={() => setRowMenu(null)}
-            aria-hidden="true"></div>
+      {rowMenu &&
+        activeMenuCategory &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <>
+            <div
+              className="fixed inset-0 z-[998]"
+              onClick={() => setRowMenu(null)}
+              aria-hidden="true"></div>
 
-          <div
-            role="menu"
-            aria-label={`Actions for ${activeMenuCategory.name}`}
-            style={{ top: rowMenu.top, left: rowMenu.left }}
-            className="fixed z-[60] w-48 rounded-xl border border-[#E2E5EC] bg-white p-1.5 shadow-xl">
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setViewCategory(activeMenuCategory);
-                setRowMenu(null);
-              }}
-              className={menuItemClasses}>
-              <i className="fa-regular fa-eye mr-2.5 w-4 text-center text-[#94A3B8]"></i>
-              View Details
-            </button>
+            <div
+              role="menu"
+              aria-label={`Actions for ${activeMenuCategory.name}`}
+              style={{ top: rowMenu.top, left: rowMenu.left }}
+              className="fixed z-[999] w-48 rounded-xl border border-[#E2E5EC] bg-white p-1.5 shadow-xl">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setViewCategory(activeMenuCategory);
+                  setRowMenu(null);
+                }}
+                className={menuItemClasses}>
+                <i className="fa-regular fa-eye mr-2.5 w-4 text-center text-[#94A3B8]"></i>
+                View Details
+              </button>
 
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setRowMenu(null);
-                openEditForm(activeMenuCategory);
-              }}
-              className={menuItemClasses}>
-              <i className="fa-solid fa-pen mr-2.5 w-4 text-center text-[#94A3B8]"></i>
-              Edit Category
-            </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setRowMenu(null);
+                  openEditForm(activeMenuCategory);
+                }}
+                className={menuItemClasses}>
+                <i className="fa-solid fa-pen mr-2.5 w-4 text-center text-[#94A3B8]"></i>
+                Edit Category
+              </button>
 
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => toggleStatus(activeMenuCategory)}
-              className={menuItemClasses}>
-              <i
-                className={`mr-2.5 w-4 text-center text-[#94A3B8] ${
-                  activeMenuCategory.status === "Active"
-                    ? "fa-solid fa-toggle-on"
-                    : "fa-solid fa-toggle-off"
-                }`}></i>
-              {activeMenuCategory.status === "Active"
-                ? "Deactivate"
-                : "Activate"}
-            </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => toggleStatus(activeMenuCategory)}
+                className={menuItemClasses}>
+                <i
+                  className={`mr-2.5 w-4 text-center text-[#94A3B8] ${
+                    activeMenuCategory.status === "Active"
+                      ? "fa-solid fa-toggle-on"
+                      : "fa-solid fa-toggle-off"
+                  }`}></i>
+                {activeMenuCategory.status === "Active"
+                  ? "Deactivate"
+                  : "Activate"}
+              </button>
 
-            <div className="my-1 border-t border-[#EEF1F6]"></div>
+              <div className="my-1 border-t border-[#EEF1F6]"></div>
 
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setDeleteTarget(activeMenuCategory);
-                setRowMenu(null);
-              }}
-              className="flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-red-600 transition hover:bg-red-50">
-              <i className="fa-solid fa-trash-can mr-2.5 w-4 text-center"></i>
-              Delete Category
-            </button>
-          </div>
-        </>
-      )}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setDeleteTarget(activeMenuCategory);
+                  setRowMenu(null);
+                }}
+                className="flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-red-600 transition hover:bg-red-50">
+                <i className="fa-solid fa-trash-can mr-2.5 w-4 text-center"></i>
+                Delete Category
+              </button>
+            </div>
+          </>,
+          document.body,
+        )}
 
       {formOpen && (
         <CategoryFormModal

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 interface ArticleModalShellProps {
   open: boolean;
@@ -43,9 +44,9 @@ export default function ArticleModalShell({
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto bg-slate-900/60 p-3 sm:p-4"
       onMouseDown={(event) => {
@@ -60,6 +61,7 @@ export default function ArticleModalShell({
         className={`relative max-h-[92vh] w-full overflow-y-auto rounded-2xl bg-white shadow-2xl ${maxWidthClass}`}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -11,7 +11,8 @@ import AuthProductPreview from "./AuthProductPreview";
 import VerificationForm, { type AuthFormMessage } from "./VerificationForm";
 
 const RESET_EMAIL_STORAGE_KEY = "resetEmail";
-const resetContextKeys = ["token", "uid", "uidb64"] as const;
+const RESET_TOKEN_STORAGE_KEY = "resetToken";
+const resetContextKeys = ["token", "uid", "uidb64", "reset_token"] as const;
 
 const VerificationScreen = () => {
   const { isLoading } = useAppSeletor((state) => state.auth);
@@ -65,6 +66,13 @@ const VerificationScreen = () => {
 
         if (typeof value === "string" && value) {
           nextParams.set(key, value);
+          if (key === "reset_token") {
+            try {
+              window.sessionStorage.setItem(RESET_TOKEN_STORAGE_KEY, value);
+            } catch {
+              // ignore storage errors
+            }
+          }
         }
       });
 

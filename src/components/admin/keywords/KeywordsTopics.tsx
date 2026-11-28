@@ -407,20 +407,6 @@ export default function KeywordsTopics() {
         <p className="mb-5 -mt-1 text-xs text-slate-400">
           {isLoadingKeywords ? "Loading keyword analytics..." : "Live keyword analytics from backend"}
         </p>
-
-        <KeywordFilters
-          search={search}
-          onSearchChange={setSearch}
-          range={range}
-          onRangeChange={setRange}
-          sentiment={sentiment}
-          onSentimentChange={setSentiment}
-          category={category}
-          onCategoryChange={setCategory}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          onExport={handleExport}
-        />
       </section>
 
       <KeywordSentimentSection

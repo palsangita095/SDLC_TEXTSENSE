@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import type {
   AnalyticsActivityRow,
   AnalyticsSentiment,
@@ -40,7 +41,7 @@ export default function AnalyticsDetailModal({
     };
   }, [onClose]);
 
-  return (
+  const modalContent = (
     <div
       role="presentation"
       onMouseDown={(event) => {
@@ -48,7 +49,7 @@ export default function AnalyticsDetailModal({
           onClose();
         }
       }}
-      className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#0F172A]/60 p-4 backdrop-blur-[2px]">
+      className="fixed inset-0 z-[999] flex items-center justify-center overflow-y-auto bg-[#0F172A]/60 p-4 backdrop-blur-[2px]">
       <div
         role="dialog"
         aria-modal="true"
@@ -178,4 +179,6 @@ export default function AnalyticsDetailModal({
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalContent, document.body) : null;
 }

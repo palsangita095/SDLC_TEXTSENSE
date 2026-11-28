@@ -86,7 +86,7 @@ export default function NotificationCenterCard({
   const [tab, setTab] = useState<NotificationTab>("all");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<NotificationCategory | "all">("all");
-  const [range, setRange] = useState<NotificationRange>("7d");
+  const [range, setRange] = useState<NotificationRange>("all");
   const [sort, setSort] = useState<NotificationSort>("newest");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
@@ -183,7 +183,7 @@ export default function NotificationCenterCard({
     setTab("all");
     setSearch("");
     setCategory("all");
-    setRange("7d");
+    setRange("all");
     setSort("newest");
     clearSelection();
   };

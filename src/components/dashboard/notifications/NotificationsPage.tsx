@@ -160,8 +160,9 @@ export default function NotificationsPage() {
       all: active.length,
       unread: active.filter((notification) => !notification.isRead).length,
       read: active.filter((notification) => notification.isRead).length,
-      important: active.filter((notification) => notification.isImportant)
-        .length,
+      important: active.filter(
+        (notification) => notification.isImportant || notification.isCritical,
+      ).length,
       archived: notifications.filter((notification) => notification.isArchived)
         .length,
     };
@@ -175,8 +176,9 @@ export default function NotificationsPage() {
     return {
       total: active.length,
       unread: active.filter((notification) => !notification.isRead).length,
-      important: active.filter((notification) => notification.isImportant)
-        .length,
+      important: active.filter(
+        (notification) => notification.isImportant || notification.isCritical,
+      ).length,
       today:
         nowMs === null
           ? 0

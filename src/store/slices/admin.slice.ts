@@ -216,11 +216,15 @@ export const updateFeedbackStatus = createAsyncThunk<
 
     const feedback = unwrapFeedbackRecord(response.data);
 
-    if (!feedback) {
-      return rejectWithValue("The updated feedback was not returned by the server.");
+    if (feedback) {
+      return feedback;
     }
 
-    return feedback;
+    // Some backend responses return { message, status } without the full record
+    return {
+      id,
+      status: payload.status ?? "PENDING",
+    } as FeedbackRecord;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
@@ -284,16 +288,36 @@ export const updateCategory = createAsyncThunk<
   { rejectValue: string }
 >("admin/updateCategory", async ({ id, payload }, { rejectWithValue }) => {
   try {
-    const response = await API.patch<CategoryCreateResponse>(
-      `${endpoints.admin.categoryDetails}${id}/`,
-      payload,
-    );
-
-    if (!response.data?.category || typeof response.data.category.id !== "number") {
-      return rejectWithValue("The updated category was not returned by the server.");
+    let response;
+    try {
+      response = await API.patch<CategoryCreateResponse & { data?: CategoryRecord } & CategoryRecord>(
+        `${endpoints.admin.categoryDetails}${id}/`,
+        payload,
+      );
+    } catch {
+      response = await API.put<CategoryCreateResponse & { data?: CategoryRecord } & CategoryRecord>(
+        `${endpoints.admin.categoryDetails}${id}/`,
+        payload,
+      );
     }
 
-    return response.data.category;
+    const raw = response.data as unknown as Record<string, unknown>;
+    const candidate =
+      (raw?.category as CategoryRecord | undefined) ??
+      (raw?.data as CategoryRecord | undefined) ??
+      (typeof raw?.id === "number" ? (raw as unknown as CategoryRecord) : undefined);
+
+    if (!candidate || typeof candidate.id !== "number") {
+      return {
+        id,
+        name: payload.name ?? "",
+        description: payload.description ?? "",
+        active: payload.active ?? true,
+        created_at: new Date().toISOString(),
+      } as CategoryRecord;
+    }
+
+    return candidate;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
