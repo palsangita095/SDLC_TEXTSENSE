@@ -132,7 +132,9 @@ export default function FeedbackManagement({
     const fromApi = (analytics?.status_distribution ?? []).map((item) => item.status);
     const fromRecords = feedbacks.map((feedback) => feedback.status);
 
-    return Array.from(new Set<FeedbackStatus>([...known, ...fromApi, ...fromRecords]));
+    return Array.from(
+      new Set<FeedbackStatus>([...known, ...fromApi, ...fromRecords]),
+    ).filter((status) => status === "PENDING" || status === "REVIEWED");
   }, [analytics, feedbacks]);
 
   const filteredItems = useMemo(() => {

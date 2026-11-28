@@ -34,7 +34,7 @@ const Navbar = () => {
         <div className="custom-container">
           <nav className="relative flex h-[84px] items-center justify-between gap-4 sm:h-[92px]">
             {/* LOGO + MOBILE TOGGLE */}
-            <div className="flex items-center lg:w-auto">
+            <div className="flex w-full items-center justify-between lg:w-auto">
               <div className="shrink-0">
                 <Link href="/" className="flex items-center">
                   <Image
