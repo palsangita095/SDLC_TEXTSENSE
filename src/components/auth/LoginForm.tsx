@@ -34,8 +34,8 @@ const LoginForm = ({ isLoading, formMessage, onSubmit }: LoginFormProps) => {
   return (
     <div className="login-card mx-auto w-full max-w-[450px]">
       {/* HEADING */}
-      <div className="mb-8">
-        <span className="mb-4 inline-flex items-center rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#4F46E5] shadow-sm sm:text-xs">
+      <div className="mb-6">
+        <span className="mb-3 inline-flex items-center rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#4F46E5] shadow-sm sm:text-xs">
           <span className="mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
           Your insights start here
         </span>
@@ -44,7 +44,7 @@ const LoginForm = ({ isLoading, formMessage, onSubmit }: LoginFormProps) => {
           Welcome Back
         </h2>
 
-        <p className="mt-3 max-w-[390px] text-sm leading-6 text-slate-600 sm:text-base">
+        <p className="mt-2 max-w-[390px] text-sm leading-6 text-slate-600 sm:text-base">
           Sign in to transform customer feedback into meaningful insights.
         </p>
       </div>
@@ -165,7 +165,7 @@ const LoginForm = ({ isLoading, formMessage, onSubmit }: LoginFormProps) => {
         <button
           type="submit"
           disabled={isLoading}
-          className="mb-6 flex h-[52px] w-full items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-bold text-white shadow-lg shadow-indigo-200/70 transition duration-300 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-indigo-300/60 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mb-4 flex h-[52px] w-full items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-bold text-white shadow-lg shadow-indigo-200/70 transition duration-300 hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-indigo-300/60 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
         >
           Sign In
           {isLoading ? (
@@ -177,7 +177,7 @@ const LoginForm = ({ isLoading, formMessage, onSubmit }: LoginFormProps) => {
       </form>
 
       {/* CREATE ACCOUNT */}
-      <div className="mt-7 text-center">
+      <div className="mt-5 text-center">
         <p className="text-xs text-slate-600 sm:text-sm">
           Don&apos;t have an account?
           <Link
@@ -190,7 +190,7 @@ const LoginForm = ({ isLoading, formMessage, onSubmit }: LoginFormProps) => {
       </div>
 
       {/* SECURITY NOTE */}
-      <div className="mt-7 flex items-center justify-center text-[10px] text-slate-500 sm:text-xs">
+      <div className="mt-4 flex items-center justify-center text-[10px] text-slate-500 sm:text-xs">
         <i className="fa-solid fa-shield-halved mr-2 text-emerald-600"></i>
         Your information is protected and secure.
       </div>

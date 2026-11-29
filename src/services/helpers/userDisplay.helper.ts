@@ -46,6 +46,111 @@ export function normalizeSentiment(value: unknown): FeedbackSentiment {
   return "Unknown";
 }
 
+const POSITIVE_TERMS = [
+  "good",
+  "great",
+  "excellent",
+  "awesome",
+  "amazing",
+  "love",
+  "loved",
+  "best",
+  "happy",
+  "helpful",
+  "fast",
+  "smooth",
+  "nice",
+  "wonderful",
+  "fantastic",
+  "satisfied",
+  "perfect",
+  "clean",
+  "easy",
+  "super",
+  "impressive",
+  "thank",
+  "thanks",
+  "resolved",
+  "appreciate",
+  "works well",
+  "working well",
+  "no issue",
+  "no issues",
+  "no problem",
+];
+
+const NEGATIVE_TERMS = [
+  "bad",
+  "poor",
+  "worst",
+  "terrible",
+  "horrible",
+  "awful",
+  "hate",
+  "hated",
+  "slow",
+  "broken",
+  "not working",
+  "doesn't work",
+  "does not work",
+  "not good",
+  "not happy",
+  "not helpful",
+  "issue",
+  "issues",
+  "bug",
+  "bugs",
+  "error",
+  "errors",
+  "fail",
+  "failed",
+  "failing",
+  "crash",
+  "crashed",
+  "useless",
+  "disappointed",
+  "frustrating",
+  "problem",
+  "problems",
+  "lag",
+  "laggy",
+  "confusing",
+  "difficult",
+  "unhelpful",
+  "rude",
+  "delay",
+  "delayed",
+  "missing",
+  "unable",
+  "cannot",
+  "can't",
+  "stuck",
+  "freeze",
+];
+
+export function analyzeFeedbackSentiment(
+  text: string,
+): "Positive" | "Neutral" | "Negative" {
+  const normalized = ` ${text.toLowerCase().replace(/[^a-z0-9'\s]/g, " ")} `;
+  let score = 0;
+
+  for (const term of POSITIVE_TERMS) {
+    if (normalized.includes(` ${term} `)) {
+      score += 1;
+    }
+  }
+
+  for (const term of NEGATIVE_TERMS) {
+    if (normalized.includes(` ${term} `)) {
+      score -= term.includes(" ") ? 2 : 1;
+    }
+  }
+
+  if (score > 0) return "Positive";
+  if (score < 0) return "Negative";
+  return "Neutral";
+}
+
 export function normalizeConfidenceNumber(value: unknown): number | null {
   if (typeof value === "number" && !Number.isNaN(value) && Number.isFinite(value)) {
     const pct = value <= 1 && value > 0 ? value * 100 : value;

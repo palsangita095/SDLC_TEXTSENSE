@@ -12,7 +12,11 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const AuthNavbar = () => {
+type AuthNavbarProps = {
+  hideLoginButton?: boolean;
+};
+
+const AuthNavbar = ({ hideLoginButton = false }: AuthNavbarProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -67,15 +71,17 @@ const AuthNavbar = () => {
               </ul>
             </div>
 
-            <div className="hidden shrink-0 items-center lg:flex">
-              <Link
-                href="/login"
-                className="inline-flex items-center whitespace-nowrap rounded-xl bg-[#4338CABF] px-5 py-3 font-inter text-sm font-semibold text-white shadow-lg hover:bg-blue-700"
-              >
-                Log in
-                <i className="fa-solid fa-right-from-bracket ml-2"></i>
-              </Link>
-            </div>
+            {!hideLoginButton && (
+              <div className="hidden shrink-0 items-center lg:flex">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center whitespace-nowrap rounded-xl bg-[#4338CABF] px-5 py-3 font-inter text-sm font-semibold text-white shadow-lg hover:bg-blue-700"
+                >
+                  Log in
+                  <i className="fa-solid fa-right-from-bracket ml-2"></i>
+                </Link>
+              </div>
+            )}
           </nav>
         </div>
       </div>

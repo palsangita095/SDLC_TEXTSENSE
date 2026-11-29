@@ -64,7 +64,7 @@ const RegisterScreen = () => {
 
           <div className="pointer-events-none absolute -bottom-20 left-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl"></div>
 
-          <div className="container relative mx-auto flex w-full max-w-[1600px] flex-col items-center justify-start px-5 py-8 sm:px-8 sm:py-10 lg:flex-row lg:items-center lg:justify-center lg:px-10 lg:py-8 xl:px-14">
+          <div className="container relative mx-auto flex w-full max-w-[1600px] flex-col items-center justify-start px-5 pt-2 pb-8 sm:px-8 sm:pt-3 sm:pb-10 lg:flex-row lg:items-start lg:justify-center lg:px-10 lg:pt-3 lg:pb-8 xl:px-14">
             <div className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-indigo-300/60 to-transparent lg:block"></div>
 
             {/* LEFT: REGISTER FORM */}

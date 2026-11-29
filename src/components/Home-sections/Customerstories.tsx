@@ -70,7 +70,13 @@ const Customerstories = () => {
             >
               <div className="h-full bg-[#131B28] border border-slate-800/80 hover:border-slate-700 rounded-2xl p-6 flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5 group">
                 <div>
-                  <div className="text-slate-500 group-hover:text-emerald-400 transition-colors duration-300 text-3xl font-serif mb-3">
+                  <div
+                    className={`${
+                      story.name === "Marcus Hale"
+                        ? "text-emerald-400"
+                        : "text-slate-500 group-hover:text-emerald-400"
+                    } transition-colors duration-300 text-3xl font-serif mb-3`}
+                  >
                     &ldquo;
                   </div>
 
@@ -93,7 +99,13 @@ const Customerstories = () => {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                      <h4
+                        className={`text-sm font-semibold ${
+                          story.name === "Marcus Hale"
+                            ? "text-emerald-300"
+                            : "text-white group-hover:text-emerald-300"
+                        } transition-colors`}
+                      >
                         {story.name}
                       </h4>
 

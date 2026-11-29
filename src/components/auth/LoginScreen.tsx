@@ -58,7 +58,7 @@ const   LoginScreen = () => {
   return (
     <div className="min-h-screen bg-white text-slate-800">
       <div className="container mx-auto w-full max-w-6xl px-4 pt-2 pb-4 sm:px-6 sm:pt-3 lg:px-8">
-        <AuthNavbar />
+        <AuthNavbar hideLoginButton />
 
         {/* MAIN */}
         <main className="relative overflow-hidden rounded-b-3xl bg-gradient-to-br from-[#91a9e9] via-[#DCE1F1] to-white">
@@ -66,11 +66,11 @@ const   LoginScreen = () => {
 
           <div className="pointer-events-none absolute -bottom-20 left-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl"></div>
 
-          <div className="container relative mx-auto flex w-full max-w-[1600px] flex-col items-center justify-start px-5 py-8 sm:px-8 sm:py-10 lg:flex-row lg:items-center lg:justify-center lg:px-10 lg:py-8 xl:px-14">
+          <div className="container relative mx-auto flex w-full max-w-[1600px] flex-col items-center justify-start px-5 py-6 sm:px-8 sm:py-8 lg:flex-row lg:items-start lg:justify-center lg:px-10 lg:py-6 xl:px-14">
             <div className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-indigo-300/60 to-transparent lg:block"></div>
 
             {/* LEFT: LOGIN FORM */}
-            <section className="w-full lg:w-1/2 lg:pr-10 xl:pr-14">
+            <section className="w-full lg:flex lg:min-h-[calc(100vh-120px)] lg:w-1/2 lg:items-center lg:pt-4 lg:pr-10 xl:pr-14">
               <LoginForm
                 isLoading={isLoading}
                 formMessage={formMessage}

@@ -11,6 +11,7 @@ import useHasMounted from "@/hooks/useHasMounted";
 import { getErrorMessage } from "@/services/helpers/global.helper";
 import { useAppDispatch, useAppSeletor } from "@/services/helpers/redux";
 import {
+  analyzeFeedbackSentiment,
   extractFeedbackSentimentAndConfidence,
   formatDisplayDate,
   formatDisplayDateTime,
@@ -190,10 +191,14 @@ export default function DashboardShell({
     return rawFeedbacks.map((item) => {
       const inline = extractFeedbackSentimentAndConfidence(item);
       const cached = analysesById[item.id];
-      const sentiment =
+      const rawSentiment =
         inline.sentiment !== "Unknown"
           ? inline.sentiment
           : cached?.sentiment ?? "Unknown";
+      const sentiment =
+        rawSentiment !== "Unknown"
+          ? rawSentiment
+          : analyzeFeedbackSentiment(`${item.title ?? ""} ${item.text ?? ""}`);
       const confidenceValue =
         inline.confidenceValue !== null
           ? inline.confidenceValue

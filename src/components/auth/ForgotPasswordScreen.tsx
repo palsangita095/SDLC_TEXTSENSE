@@ -62,12 +62,12 @@ const ForgotPasswordScreen = () => {
 
           <div className="pointer-events-none absolute -bottom-20 left-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl"></div>
 
-          <div className="container relative mx-auto flex min-h-[750px] w-full max-w-[1600px] flex-col items-center justify-center px-5 py-12 sm:px-8 lg:flex-row lg:justify-center lg:px-10 lg:py-12 xl:px-14">
+          <div className="container relative mx-auto flex min-h-[750px] w-full max-w-[1600px] flex-col items-center justify-start px-5 py-6 sm:px-8 lg:flex-row lg:items-start lg:justify-center lg:px-10 lg:py-8 xl:px-14">
             {/* VERTICAL DIVIDER */}
             <div className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-indigo-300/60 to-transparent lg:block"></div>
 
             {/* LEFT: FORGOT PASSWORD FORM */}
-            <section className="flex w-full items-center lg:mt-[150px] lg:w-1/2 lg:self-start lg:pr-10 xl:mt-[210px] xl:pr-14">
+            <section className="flex w-full items-center lg:mt-6 lg:w-1/2 lg:self-start lg:pr-10 xl:mt-8 xl:pr-14">
               <ForgotPasswordForm
                 isLoading={isLoading}
                 formMessage={formMessage}
