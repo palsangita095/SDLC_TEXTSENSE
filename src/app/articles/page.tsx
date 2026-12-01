@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   return (
     <div className={`${manrope.variable} bg-white font-inter text-[#151A35]`}>
-      <main>
+      <main className="custom-container">
         <ArticlesHero />
         <FeaturedArticle />
         <CustomerInsightsSection />

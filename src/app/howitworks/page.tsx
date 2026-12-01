@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <main>
+    <main className="custom-container">
       <HowItWorksHero />
       <CustomerVoiceSteps />
       <UnstructuredFeedbackSection />

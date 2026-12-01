@@ -14,9 +14,13 @@ const navLinks = [
 
 type AuthNavbarProps = {
   hideLoginButton?: boolean;
+  hideNavLinks?: boolean;
 };
 
-const AuthNavbar = ({ hideLoginButton = false }: AuthNavbarProps) => {
+const AuthNavbar = ({
+  hideLoginButton = false,
+  hideNavLinks = false,
+}: AuthNavbarProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -38,41 +42,51 @@ const AuthNavbar = ({ hideLoginButton = false }: AuthNavbarProps) => {
                 </Link>
               </div>
 
-              <button
-                type="button"
-                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen((current) => !current)}
-                className="cursor-pointer text-3xl lg:hidden"
-              >
-                <i className={mobileOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
-              </button>
+              {!hideNavLinks && (
+                <button
+                  type="button"
+                  aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                  aria-expanded={mobileOpen}
+                  onClick={() => setMobileOpen((current) => !current)}
+                  className="cursor-pointer text-3xl lg:hidden"
+                >
+                  <i className={mobileOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
+                </button>
+              )}
             </div>
 
-            <div
-              className={
-                mobileOpen
-                  ? "absolute left-0 top-full z-50 w-full border-b border-white/70 bg-white px-5 py-4 shadow-lg lg:static lg:block lg:w-auto lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
-                  : "hidden lg:block"
-              }
-            >
-              <ul className="flex flex-col lg:flex-row lg:items-center">
-                {navLinks.map((link) => (
-                  <li key={link.label} className="py-2 lg:ml-6 lg:py-0 xl:ml-8">
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="font-inter font-semibold text-[#475569] hover:text-blue-600"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {!hideNavLinks && (
+              <div
+                className={
+                  mobileOpen
+                    ? "absolute left-0 top-full z-50 w-full border-b border-white/70 bg-white px-5 py-4 shadow-lg lg:static lg:block lg:w-auto lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+                    : "hidden lg:block"
+                }
+              >
+                <ul className="flex flex-col lg:flex-row lg:items-center">
+                  {navLinks.map((link) => (
+                    <li key={link.label} className="py-2 lg:ml-6 lg:py-0 xl:ml-8">
+                      <Link
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="font-inter font-semibold text-[#475569] hover:text-blue-600"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {!hideLoginButton && (
-              <div className="hidden shrink-0 items-center lg:flex">
+              <div
+                className={
+                  hideNavLinks
+                    ? "flex shrink-0 items-center"
+                    : "hidden shrink-0 items-center lg:flex"
+                }
+              >
                 <Link
                   href="/login"
                   className="inline-flex items-center whitespace-nowrap rounded-xl bg-[#4338CABF] px-5 py-3 font-inter text-sm font-semibold text-white shadow-lg hover:bg-blue-700"

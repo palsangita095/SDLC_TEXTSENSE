@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="custom-container">
       <ContactHero />
       <ContactSupportCards />
       <ContactFormSection />

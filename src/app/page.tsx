@@ -13,7 +13,7 @@ import { Suspense } from "react";
 
 export default function Home() {
   return (
-    <>
+    <main className="custom-container">
       <Homebanner />
        <Suspense
         fallback={
@@ -29,6 +29,6 @@ export default function Home() {
       <Faq />
       <Articleresources />
       <Ctasection />
-    </>
+    </main>
   );
 }

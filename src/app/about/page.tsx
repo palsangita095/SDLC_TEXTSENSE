@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="custom-container">
       <AboutHero />
       <CustomerFeedbackMeaningful />
       <FullStorySection />

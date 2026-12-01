@@ -58,7 +58,7 @@ const   LoginScreen = () => {
   return (
     <div className="min-h-screen bg-white text-slate-800">
       <div className="container mx-auto w-full max-w-6xl px-4 pt-2 pb-4 sm:px-6 sm:pt-3 lg:px-8">
-        <AuthNavbar hideLoginButton />
+        <AuthNavbar hideLoginButton hideNavLinks />
 
         {/* MAIN */}
         <main className="relative overflow-hidden rounded-b-3xl bg-gradient-to-br from-[#91a9e9] via-[#DCE1F1] to-white">

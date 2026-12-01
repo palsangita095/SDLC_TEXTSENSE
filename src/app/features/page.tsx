@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function FeaturesPage() {
   return (
     <div className={`bg-white text-[#151A35] ${manrope.className}`}>
-      <main>
+      <main className="custom-container">
         <FeaturesHero />
         <SentimentAnalysisSection />
         <KeywordInsightsSection />
